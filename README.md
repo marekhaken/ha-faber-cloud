@@ -4,7 +4,6 @@
 
 [![Release](https://img.shields.io/github/v/release/marekhaken/ha-faber-cloud)](https://github.com/marekhaken/ha-faber-cloud/releases)
 [![Downloads](https://img.shields.io/github/downloads/marekhaken/ha-faber-cloud/total)](https://github.com/marekhaken/ha-faber-cloud/releases)
-[![Active installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.faber_cloud.total&label=active%20installs)](https://analytics.home-assistant.io/)
 
 Unofficial integration for Faber cooker hoods that work with the **Faber Cloud** mobile app. It controls the fan and the light through the same cloud as the app.
 
@@ -72,7 +71,7 @@ Speeds, modes and lights are set up from what each hood reports, not from a list
 
 - The password is sent only to Faber's sign-in server and is not stored. Home Assistant keeps a sign-in token, which is also part of its backups.
 - The sign-in is renewed twice a day. If Faber still ends it, Home Assistant asks you to sign in again; entities and automations stay.
-- The integration collects no usage data. The number of active installs above comes from [Home Assistant Analytics](https://www.home-assistant.io/integrations/analytics/) and covers only people who share usage data there.
+- The integration collects no usage data.
 - Faber has no Google sign-in. An account with a Gmail address still has its own Faber password. If you do not know it, reset it in the app or on the sign-in page.
 - If Faber asks for an extra step, choose the **web browser** sign-in and follow the form. On a Mac, `python3 tools/faber_test.py --ha` (needs `aiohttp`) copies the required address for you.
 
