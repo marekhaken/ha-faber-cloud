@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Faber Cloud",
+        "description": "Jak se chceš přihlásit?",
+        "menu_options": {
+          "password": "E-mailem a heslem",
+          "browser": "Ve webovém prohlížeči"
+        }
+      },
+      "password": {
+        "title": "E-mail a heslo",
+        "description": "Použij účet z aplikace Faber Cloud. Heslo se pošle jen Faberu a neuloží se.",
+        "data": {
+          "email": "E-mail",
+          "password": "Heslo"
+        }
+      },
+      "browser": {
+        "title": "Přihlášení do Faber Cloud",
+        "description": "1. V nové kartě prohlížeče otevři konzoli (F12, záložka Console).\n2. V téže kartě otevři [přihlašovací stránku Faber]({login_url}) a přihlas se e-mailem a heslem z aplikace Faber Cloud.\n3. Stránka se pak pokusí otevřít mobilní aplikaci a zdánlivě se nic nestane. Z konzole zkopíruj adresu začínající `com.faberspa.mobile.smarthood://` a vlož ji sem.\n\nAdresa platí jen několik minut.",
+        "data": {
+          "redirect_url": "Adresa z konzole"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nesprávný e-mail nebo heslo.",
+      "browser_needed": "Faber chce další krok přihlášení, nebo změnil svou stránku. Zavři okno a použij přihlášení ve webovém prohlížeči.",
+      "invalid_url": "Tohle není adresa z tohoto přihlášení. Použij odkaz výše a zkopíruj celou adresu.",
+      "link_expired": "Faber adresu odmítl, nebo vypršela. Přihlas se znovu přes nový odkaz.",
+      "cannot_connect": "Faber Cloud není dostupný. Zkus to znovu."
+    },
+    "abort": {
+      "already_configured": "Tento účet už je přidaný.",
+      "no_devices": "Na účtu není žádná digestoř.",
+      "wrong_account": "Tohle je jiný účet Faber.",
+      "reauth_successful": "Přihlášení obnoveno."
+    }
+  },
+  "entity": {
+    "fan": {
+      "hood": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "intensive1": "Intenzivní 1",
+              "intensive2": "Intenzivní 2",
+              "24h": "24h větrání",
+              "aqs_auto": "Automaticky",
+              "delay": "Doběh"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Světlo"
+      },
+      "light_channel": {
+        "name": "Světlo {channel}"
+      }
+    },
+    "sensor": {
+      "grease_filter": {
+        "name": "Tukový filtr zbývá"
+      },
+      "carbon_filter": {
+        "name": "Uhlíkový filtr zbývá"
+      }
+    },
+    "button": {
+      "reset_grease_filter": {
+        "name": "Vynulovat tukový filtr"
+      },
+      "reset_carbon_filter": {
+        "name": "Vynulovat uhlíkový filtr"
+      }
+    },
+    "select": {
+      "light_level": {
+        "name": "Jas světla",
+        "state": {
+          "off": "Vypnuto",
+          "low": "Slabé",
+          "medium": "Střední",
+          "high": "Silné"
+        }
+      },
+      "light_channel_level": {
+        "name": "Jas světla {channel}",
+        "state": {
+          "off": "Vypnuto",
+          "low": "Slabé",
+          "medium": "Střední",
+          "high": "Silné"
+        }
+      },
+      "light_tint": {
+        "name": "Odstín světla",
+        "state": {
+          "very_cold": "Velmi studený",
+          "cold": "Studený",
+          "neutral": "Neutrální",
+          "warm": "Teplý",
+          "very_warm": "Velmi teplý"
+        }
+      }
+    }
+  }
+}

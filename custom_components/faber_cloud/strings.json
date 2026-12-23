@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Faber Cloud",
+        "description": "How do you want to sign in?",
+        "menu_options": {
+          "password": "E-mail and password",
+          "browser": "In a web browser"
+        }
+      },
+      "password": {
+        "title": "E-mail and password",
+        "description": "Use the account from the Faber Cloud app. The password is sent only to Faber and is not stored.",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        }
+      },
+      "browser": {
+        "title": "Sign in to Faber Cloud",
+        "description": "1. Open the browser console (F12, Console tab) in a new tab.\n2. In that tab open [the Faber sign-in page]({login_url}) and sign in with the e-mail and password from the Faber Cloud app.\n3. The page then tries to open the mobile app and appears to do nothing. Copy the address starting with `com.faberspa.mobile.smarthood://` from the console and paste it below.\n\nThe address is valid only for a few minutes.",
+        "data": {
+          "redirect_url": "Address from the console"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong e-mail or password.",
+      "browser_needed": "Faber asks for another sign-in step or has changed its page. Close this window and use the web browser sign-in.",
+      "invalid_url": "This is not the address from this sign-in. Use the link above and copy the whole address.",
+      "link_expired": "Faber rejected the address or it expired. Sign in again with the new link.",
+      "cannot_connect": "Could not reach Faber Cloud. Try again."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "no_devices": "The account has no hood.",
+      "wrong_account": "This is a different Faber account.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "fan": {
+      "hood": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "intensive1": "Intensive 1",
+              "intensive2": "Intensive 2",
+              "24h": "24h ventilation",
+              "aqs_auto": "Automatic",
+              "delay": "Delayed switch-off"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light"
+      },
+      "light_channel": {
+        "name": "Light {channel}"
+      }
+    },
+    "sensor": {
+      "grease_filter": {
+        "name": "Grease filter remaining"
+      },
+      "carbon_filter": {
+        "name": "Carbon filter remaining"
+      }
+    },
+    "button": {
+      "reset_grease_filter": {
+        "name": "Reset grease filter"
+      },
+      "reset_carbon_filter": {
+        "name": "Reset carbon filter"
+      }
+    },
+    "select": {
+      "light_level": {
+        "name": "Light level",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "light_channel_level": {
+        "name": "Light {channel} level",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "light_tint": {
+        "name": "Light tint",
+        "state": {
+          "very_cold": "Very cold",
+          "cold": "Cold",
+          "neutral": "Neutral",
+          "warm": "Warm",
+          "very_warm": "Very warm"
+        }
+      }
+    }
+  }
+}

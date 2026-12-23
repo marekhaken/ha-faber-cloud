@@ -1,0 +1,26 @@
+name: Problem report
+description: Something does not work with your hood
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Hood model
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Integration and Home Assistant version
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Settings → Devices & services → Faber Cloud → ⋮ → Download diagnostics. The integration's own data contains no tokens or device IDs. Never post your password or the sign-in address.
