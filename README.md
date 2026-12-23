@@ -3,7 +3,6 @@
 [Česky](README.cs.md)
 
 [![Release](https://img.shields.io/github/v/release/marekhaken/ha-faber-cloud)](https://github.com/marekhaken/ha-faber-cloud/releases)
-[![Downloads](https://img.shields.io/github/downloads/marekhaken/ha-faber-cloud/total)](https://github.com/marekhaken/ha-faber-cloud/releases)
 
 Unofficial integration for Faber cooker hoods that work with the **Faber Cloud** mobile app. It controls the fan and the light through the same cloud as the app.
 

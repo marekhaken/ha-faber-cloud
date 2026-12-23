@@ -3,7 +3,6 @@
 [English](README.md)
 
 [![Release](https://img.shields.io/github/v/release/marekhaken/ha-faber-cloud)](https://github.com/marekhaken/ha-faber-cloud/releases)
-[![Downloads](https://img.shields.io/github/downloads/marekhaken/ha-faber-cloud/total)](https://github.com/marekhaken/ha-faber-cloud/releases)
 
 Neoficiální integrace digestoří Faber, které fungují s mobilní aplikací **Faber Cloud**. Ovládá ventilátor a světlo přes stejný cloud jako aplikace.
 
