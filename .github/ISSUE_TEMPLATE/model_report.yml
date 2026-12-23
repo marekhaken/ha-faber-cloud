@@ -1,0 +1,30 @@
+name: Hood model report
+description: Tell us whether your hood works
+title: "Model: "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Hood model
+      placeholder: Faber Inka Lux Premium
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does it work?
+      options:
+        - Everything works
+        - Works partly
+        - Does not work
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What does not work or is missing?
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional)
+      description: Settings → Devices & services → Faber Cloud → ⋮ → Download diagnostics. The integration's own data contains no tokens or device IDs. Never post your password or the sign-in address.
