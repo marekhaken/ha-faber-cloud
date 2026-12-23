@@ -14,6 +14,7 @@ async def async_get_config_entry_diagnostics(
 ) -> dict[str, Any]:
     """Return what the hoods report."""
     return {
+        "token_lifetimes_seconds": entry.runtime_data.client.token_lifetimes,
         "hoods": [
             {
                 "model": hood.model,

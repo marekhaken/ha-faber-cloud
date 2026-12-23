@@ -66,6 +66,7 @@ Ať ti tvůj model funguje, nebo ne, [napiš to](https://github.com/marekhaken/h
 ## Přihlášení a soukromí
 
 - Heslo se pošle jen přihlašovacímu serveru Faberu a neuloží se. Home Assistant si nechá přihlašovací token, který je i v jeho zálohách.
+- Přihlášení se dvakrát denně obnoví. Když ho Faber přesto ukončí, Home Assistant požádá o nové; entity a automatizace zůstanou.
 - Přihlášení Googlem Faber nemá. I účet s adresou na Gmailu má vlastní heslo k Faberu. Když ho neznáš, obnov si ho v aplikaci nebo na přihlašovací stránce.
 - Když Faber chce další krok, zvol přihlášení **ve webovém prohlížeči** a postupuj podle formuláře. Na Macu potřebnou adresu zkopíruje `python3 tools/faber_test.py --ha` (potřebuje `aiohttp`).
 

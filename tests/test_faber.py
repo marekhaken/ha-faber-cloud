@@ -37,6 +37,7 @@ class Cloud:
         self.issued = 1
         self.posts, self.token_requests = [], []
         self.connected, self.fail_commands, self.reject_login = True, False, False
+        self.login_down = False
         self.devices = [{"id": DEVICE, "timestamp": 1}]
         self.extra_step = False
         self.speed, self.mode = 0, "normal"
@@ -73,6 +74,8 @@ class Cloud:
         )
         if path.endswith("/oauth2/v2.0/token"):
             self.token_requests.append(data)
+            if self.login_down:
+                return reply(503)
             if self.reject_login:
                 return reply(400, {"error": "invalid_grant"})
             if data["grant_type"] == "refresh_token":
@@ -80,7 +83,14 @@ class Cloud:
             self.issued += 1
             self.refresh = f"r{self.issued}"
             token = jwt(sub="user-1", exp=time.time() + 3600)
-            return reply(200, {"id_token": token, "refresh_token": self.refresh})
+            return reply(
+                200,
+                {
+                    "id_token": token,
+                    "refresh_token": self.refresh,
+                    "refresh_token_expires_in": 1209600,
+                },
+            )
         if "/astarte-associator/" in path:
             assert path.endswith("/tokens/faber/users/user-1/devices")
             return reply(
@@ -342,6 +352,43 @@ async def test_rejected_login_starts_reauth(hass, cloud):
     assert config.state is ConfigEntryState.LOADED
 
 
+async def test_login_is_renewed_twice_a_day(hass, entry, cloud, monkeypatch):
+    start = time.monotonic()
+    now = lambda hours: monkeypatch.setattr(  # noqa: E731
+        "custom_components.faber_cloud.coordinator.time.monotonic",
+        lambda: start + hours * 3600,
+    )
+    now(11.9)
+    await refresh(hass, entry)
+    assert len(cloud.token_requests) == 1
+    now(12.1)
+    await refresh(hass, entry)
+    await refresh(hass, entry)
+    assert len(cloud.token_requests) == 2
+    assert entry.data["refresh_token"] == cloud.refresh == "r3"
+
+    # An outage is retried after 10 minutes and the hood keeps working.
+    cloud.login_down = True
+    now(24.2)
+    await refresh(hass, entry)
+    await refresh(hass, entry)
+    assert len(cloud.token_requests) == 3
+    assert only(hass, "fan").state == "off"
+    cloud.login_down = False
+    now(24.4)
+    await refresh(hass, entry)
+    assert entry.data["refresh_token"] == cloud.refresh == "r4"
+    assert not hass.config_entries.flow.async_progress()
+
+    # A rejected login asks for a new one while the hood still works.
+    cloud.reject_login = True
+    now(36.5)
+    await refresh(hass, entry)
+    flow = hass.config_entries.flow.async_progress()[0]
+    assert flow["context"]["source"] == "reauth"
+    assert only(hass, "fan").state == "off"
+
+
 async def finish_login(hass, flow_id):
     await hass.config_entries.flow.async_configure(
         flow_id, {"next_step_id": "browser"}
@@ -403,4 +450,6 @@ async def test_password_login(hass, cloud, caplog):
 
 async def test_diagnostics_hold_no_secrets(hass, entry, cloud):
     text = json.dumps(await async_get_config_entry_diagnostics(hass, entry))
+    lifetimes = json.loads(text)["token_lifetimes_seconds"]
+    assert lifetimes["refresh"] == 1209600 and 3500 < lifetimes["login"] <= 3600
     assert DEVICE not in text and "user-1" not in text and cloud.refresh not in text

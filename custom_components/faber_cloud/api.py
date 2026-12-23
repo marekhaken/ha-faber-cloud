@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import base64
 from collections.abc import Callable
+from contextlib import suppress
 import hashlib
 import json
 import re
@@ -162,6 +163,12 @@ def decode_claims(token: str) -> dict[str, Any]:
         raise FaberError("Unreadable token") from err
 
 
+def seconds_left(claims: dict[str, Any]) -> int | None:
+    """Return how long a token is still valid."""
+    expires = claims.get("exp")
+    return round(expires - time.time()) if isinstance(expires, (int, float)) else None
+
+
 def unwrap(node: Any) -> Any:
     """Reduce Astarte samples ({value, timestamp} or lists of them) to values."""
     if isinstance(node, list):
@@ -191,6 +198,8 @@ class FaberClient:
         self._device_ids: list[str] = []
         self._lock = asyncio.Lock()
         self.user_id: str | None = None
+        # Reported validity in seconds, None when the server does not say.
+        self.token_lifetimes: dict[str, int | None] = {}
 
     async def _send(self, method: str, url: str, **kwargs: Any) -> tuple[int, Any]:
         try:
@@ -221,6 +230,9 @@ class FaberClient:
         self._id_token = body["id_token"]
         self._id_expires = float(claims.get("exp", 0))
         self.user_id = claims["sub"]
+        self.token_lifetimes["login"] = seconds_left(claims)
+        lifetime = body.get("refresh_token_expires_in")
+        self.token_lifetimes["refresh"] = int(lifetime) if lifetime else None
         new_refresh = body.get("refresh_token")
         if new_refresh and new_refresh != self.refresh_token:
             self.refresh_token = new_refresh
@@ -268,7 +280,18 @@ class FaberClient:
             raise FaberError(f"Device list failed (HTTP {status})")
         hoods = ((body or {}).get("data") or {}).get("hoods") or {}
         self._astarte_token = hoods.get("token") or None
+        self.token_lifetimes["control"] = None
+        if self._astarte_token:
+            with suppress(FaberError):
+                claims = decode_claims(self._astarte_token)
+                self.token_lifetimes["control"] = seconds_left(claims)
         self._device_ids = [item["id"] for item in hoods.get("devices") or []]
+
+    async def renew_login(self) -> None:
+        """Replace all tokens now, so that the refresh token does not expire."""
+        async with self._lock:
+            self._id_token = None
+            await self._associate()
 
     async def get_device_ids(self) -> list[str]:
         """Return the IDs of all hoods paired with the account."""

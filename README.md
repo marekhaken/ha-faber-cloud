@@ -66,6 +66,7 @@ If your model works, or does not, please [open an issue](https://github.com/mare
 ## Sign-in and privacy
 
 - The password is sent only to Faber's sign-in server and is not stored. Home Assistant keeps a sign-in token, which is also part of its backups.
+- The sign-in is renewed twice a day. If Faber still ends it, Home Assistant asks you to sign in again; entities and automations stay.
 - Faber has no Google sign-in. An account with a Gmail address still has its own Faber password. If you do not know it, reset it in the app or on the sign-in page.
 - If Faber asks for an extra step, choose the **web browser** sign-in and follow the form. On a Mac, `python3 tools/faber_test.py --ha` (needs `aiohttp`) copies the required address for you.
 

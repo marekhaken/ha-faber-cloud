@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import logging
+import time
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -21,7 +22,13 @@ from .api import (
     FaberClient,
     FaberError,
 )
-from .const import COMMAND_SETTLE_SECONDS, DOMAIN, SCAN_INTERVAL
+from .const import (
+    COMMAND_SETTLE_SECONDS,
+    DOMAIN,
+    LOGIN_RENEW_SECONDS,
+    LOGIN_RETRY_SECONDS,
+    SCAN_INTERVAL,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -77,8 +84,25 @@ class FaberCoordinator(DataUpdateCoordinator[dict[str, Hood]]):
         )
         self.client = client
         self._static: dict[str, dict[str, Any]] = {}
+        # Loading the hoods for the first time renews the login as well.
+        self._renew_at = time.monotonic() + LOGIN_RENEW_SECONDS
+
+    async def _async_renew_login(self) -> None:
+        """Renew the login twice a day; a failure must not stop the hood."""
+        if time.monotonic() < self._renew_at:
+            return
+        self._renew_at = time.monotonic() + LOGIN_RENEW_SECONDS
+        try:
+            await self.client.renew_login()
+        except FaberAuthError:
+            # Ask for a new sign-in while the control token may still work.
+            self.config_entry.async_start_reauth(self.hass)
+        except FaberError as err:
+            _LOGGER.debug("Login renewal failed, trying again later: %s", err)
+            self._renew_at = time.monotonic() + LOGIN_RETRY_SECONDS
 
     async def _async_update_data(self) -> dict[str, Hood]:
+        await self._async_renew_login()
         try:
             if not self._static:
                 for device_id in await self.client.get_device_ids():
